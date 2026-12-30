@@ -233,54 +233,146 @@
             box-shadow: 0 10px 20px rgba(241, 106, 45, 0.35);
         }
 
-        .grid {
+        .eyebrow {
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .hero-copy {
+            max-width: 680px;
+            font-size: 1.05rem;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            margin-bottom: 4px;
+        }
+
+        .section-copy {
+            max-width: 600px;
+        }
+
+        .text-link,
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #ffc7b1;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.2s ease, gap 0.2s ease;
+        }
+
+        .text-link:hover,
+        .project-link:hover {
+            color: var(--accent-2);
+            gap: 11px;
+        }
+
+        .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 14px;
+        }
+
+        .project-card {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(22, 30, 40, 0.95), rgba(11, 15, 21, 0.95));
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(63, 192, 180, 0.45);
+            box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             gap: 12px;
         }
 
-        .image-tile {
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(31, 42, 46, 0.1);
-            background: linear-gradient(180deg, #10161f, #0d1118);
-            transition: transform 0.28s ease, box-shadow 0.28s ease;
+        .project-number {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(241, 106, 45, 0.35);
+            border-radius: 12px;
+            color: #ffc7b1;
+            background: rgba(241, 106, 45, 0.1);
+            font-weight: 800;
         }
 
-        .image-tile img {
-            width: 100%;
-            height: 260px;
-            object-fit: contain;
-            background: #06080c;
-            padding: 6px;
-            display: block;
-            transition: transform 0.28s ease;
-            transform-origin: center;
+        .project-type {
+            color: var(--accent-2);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-align: end;
+            text-transform: uppercase;
         }
 
-        .image-tile:hover {
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
-            transform: translateY(-4px);
-        }
-
-        .image-tile:hover img {
-            transform: scale(1.045);
-        }
-
-        .image-tile .caption {
-            padding: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
+        .project-card h3 {
             color: var(--ink);
+            font-size: 1.2rem;
+            line-height: 1.35;
         }
 
-        .image-tile .caption span {
-            display: block;
-            margin-top: 4px;
-            font-size: 0.84rem;
-            font-weight: 500;
-            color: var(--muted);
-            line-height: 1.45;
+        .project-card p {
+            flex: 1;
+            font-size: 0.94rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            list-style: none;
+        }
+
+        .project-tags li {
+            padding: 4px 9px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 999px;
+            color: #c7d2e0;
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.78rem;
+        }
+
+        .project-link {
+            align-self: flex-start;
+            padding-top: 2px;
+            font-size: 0.9rem;
         }
 
         @keyframes reveal {
@@ -374,12 +466,9 @@
                 padding: 8px 10px;
             }
 
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .image-tile img {
-                height: 240px;
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
             }
 
             h2::after {
@@ -418,24 +507,12 @@
                 text-align: center;
             }
 
-            .image-tile img {
-                height: 210px;
-            }
         }
 
         @media (hover: none) and (pointer: coarse) {
             .avatar:hover {
                 transform: none;
                 box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(241, 106, 45, 0.25);
-            }
-
-            .image-tile:hover {
-                transform: none;
-                box-shadow: none;
-            }
-
-            .image-tile:hover img {
-                transform: none;
             }
         }
     </style>
@@ -445,9 +522,8 @@
         <div class="nav-wrap">
             <div class="brand">Mohamed Osama</div>
             <div class="nav-links">
-                <a href="#about">About</a>
+                <a href="#about">Home</a>
                 <a href="#college">College</a>
-                <a href="#gallery">Gallery</a>
                 <a href="#projects">Projects</a>
             </div>
         </div>
@@ -457,9 +533,12 @@
         <section id="about" class="card hero">
             <img class="avatar" src="imgs/WhatsApp Image 2025-12-19 at 6.16.39 PM.jpeg" alt="My profile photo">
             <div>
+                <p class="eyebrow">Computer Science &amp; AI Student</p>
                 <h1>Mohamed Osama</h1>
-                <p>I am a student at the Faculty of Computers and AI. I enjoy coding, design, and building practical web projects. I am also athletic, and I love football and bodybuilding.</p>
+                <p class="hero-copy">I enjoy coding, design, and building practical web projects. I study at the Faculty of Computers and AI, and outside of tech I love football and bodybuilding.</p>
                 <div class="controls">
+                    <a class="btn" href="#projects">Explore my projects</a>
+                    <a class="btn btn-secondary" href="https://github.com/mo7amedosama324-beep" target="_blank" rel="noopener">GitHub profile</a>
                     <a class="btn" href="https://www.facebook.com/mohamed.osama.97778" target="_blank" rel="noopener">Facebook</a>
                     <a class="btn" href="https://www.instagram.com/mohamedosama1182/" target="_blank" rel="noopener">Instagram</a>
                     <a class="btn" href="https://wa.me/01146778709" target="_blank" rel="noopener">WhatsApp</a>
@@ -472,56 +551,106 @@
             <p>I study at the Faculty of Computers and Artificial Intelligence, where I focus on programming, problem solving, and software engineering fundamentals.</p>
         </section>
 
-        <section id="gallery" class="card">
-            <h2>Photo Gallery</h2>
-            <div class="grid">
-                <article class="image-tile">
-                    <img src="imgs/WhatsApp Image 2025-12-19 at 6.16.39 PM.jpeg" alt="Personal photo">
-                    <div class="caption">Personal Shot</div>
-                </article>
-                <article class="image-tile">
-                    <img src="imgs/24c35350-1484-498c-8af2-95aa71e6419d.jpg" alt="Personal photo 2">
-                    <div class="caption">Personal Photo 02</div>
-                </article>
-                <article class="image-tile">
-                    <img src="imgs/87a7a5d9-e47c-4817-ab4e-ee5e5886f76f.jpg" alt="Personal photo 3">
-                    <div class="caption">Personal Photo 03</div>
-                </article>
-            </div>
-        </section>
-
         <section id="projects" class="card">
-            <h2>My Projects</h2>
-            <div class="grid">
-                <article class="image-tile">
-                    <img src="imgs/Screenshot 2026-03-10 051427.png" alt="Project 1 screenshot">
-                    <div class="caption">Project 01
-                        <span>Screenshot from a separate project. This one has its own layout and UI flow.</span>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Selected work</p>
+                    <h2>Team Projects</h2>
+                    <p class="section-copy">Projects I contributed to with other teams, with links to my work.</p>
+                </div>
+                <a class="text-link" href="https://github.com/mo7amedosama324-beep" target="_blank" rel="noopener">Visit my GitHub profile <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="project-grid">
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-number">01</span>
+                        <span class="project-type">Backend · .NET</span>
                     </div>
+                    <h3>PayLink</h3>
+                    <p>A team-built payment API. I contributed to payment processing and notification, audit, and reconciliation work.</p>
+                    <ul class="project-tags" aria-label="Technologies">
+                        <li>ASP.NET Core</li>
+                        <li>Entity Framework</li>
+                        <li>SQL Server</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/ashrif2006/PayLink" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/ashrif2006/PayLink/pull/18" target="_blank" rel="noopener">Payment processing contribution <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/ashrif2006/PayLink/pull/19" target="_blank" rel="noopener">Notifications and audit contribution <span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="image-tile">
-                    <img src="imgs/Screenshot 2026-01-26 191716.png" alt="Project 2 screenshot">
-                    <div class="caption">Project 02
-                        <span>Screenshot from a different project with a different idea and implementation.</span>
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-number">02</span>
+                        <span class="project-type">Desktop · Java</span>
                     </div>
+                    <h3>Masroofy</h3>
+                    <p>A team budget and expense tracker. I worked on the dashboard UI and controller.</p>
+                    <ul class="project-tags" aria-label="Technologies">
+                        <li>Java</li>
+                        <li>JavaFX</li>
+                        <li>SQLite</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/MrQuartz99/Masroofy" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/MrQuartz99/Masroofy/commit/679e0c5a426fa036520427f1564c9cf7c4979576" target="_blank" rel="noopener">Dashboard contribution <span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="image-tile">
-                    <img src="imgs/Screenshot 2025-12-22 171713.png" alt="Project 3 screenshot">
-                    <div class="caption">Project 03
-                        <span>Screenshot from another standalone project, not related to the other two projects.</span>
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-number">03</span>
+                        <span class="project-type">Audio · C++</span>
                     </div>
+                    <h3>Audify</h3>
+                    <p>A JUCE-based audio application. My contributions include GUI updates and the logo and splash screen.</p>
+                    <ul class="project-tags" aria-label="Technologies">
+                        <li>C++</li>
+                        <li>JUCE</li>
+                        <li>GUI</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/TriTriples/Audify" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/TriTriples/Audify/commit/edc24eef00ba938440d074750055cb35228eb3d8" target="_blank" rel="noopener">GUI contribution <span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="image-tile">
-                    <img src="imgs/Screenshot 2026-03-17 061401.png" alt="Project 4 screenshot">
-                    <div class="caption">Project 04
-                        <span>Additional standalone project screenshot moved from gallery to projects section.</span>
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-number">04</span>
+                        <span class="project-type">Web · Python</span>
                     </div>
+                    <h3>DishDash</h3>
+                    <p>A Django recipe app with search, favorites, and AI features. I contributed to these features and the app UI.</p>
+                    <ul class="project-tags" aria-label="Technologies">
+                        <li>Python</li>
+                        <li>Django</li>
+                        <li>JavaScript</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/MrQuartz99/DishDash" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/MrQuartz99/DishDash/commit/299771d70d99d4047f0b858e84c24602d2259dd5" target="_blank" rel="noopener">Search and favorites contribution <span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="image-tile">
-                    <img src="imgs/Screenshot 2026-03-17 061501.png" alt="Project 5 screenshot">
-                    <div class="caption">Project 05
-                        <span>Another separate project screenshot now grouped correctly under projects.</span>
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-number">05</span>
+                        <span class="project-type">Games · C++</span>
                     </div>
+                    <h3>Game Logical</h3>
+                    <p>A C++ collection of board games, including Tic-Tac-Toe and Four in a Row. I contributed game UI, board logic, and AI work.</p>
+                    <ul class="project-tags" aria-label="Technologies">
+                        <li>C++</li>
+                        <li>CMake</li>
+                        <li>Game AI</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/Ahmed-ui10/Game_Logical" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/Ahmed-ui10/Game_Logical/commit/3248d92f3319fbebc4fe24400de0191310aed44f" target="_blank" rel="noopener">Game UI and AI contribution <span aria-hidden="true">↗</span></a>
+                </article>
+                <article class="project-card">
+                    <div class="project-top">
+                        <span class="project-number">06</span>
+                        <span class="project-type">Image tools · C++</span>
+                    </div>
+                    <h3>Photorafy</h3>
+                    <p>A C++ image-processing project with crop, flip, and black-and-white tools. I contributed image transformation features.</p>
+                    <ul class="project-tags" aria-label="Technologies">
+                        <li>C++</li>
+                        <li>Image processing</li>
+                        <li>Desktop</li>
+                    </ul>
+                    <a class="project-link" href="https://github.com/TriTriples/Photorafy" target="_blank" rel="noopener">View project <span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href="https://github.com/TriTriples/Photorafy/commit/68fd61dedde421b8f17048f4d873be903a677acf" target="_blank" rel="noopener">Image processing contribution <span aria-hidden="true">↗</span></a>
                 </article>
             </div>
         </section>
